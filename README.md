@@ -8,7 +8,7 @@ See who’s editing each section of a paper. Claim a section on the website, or 
 
 From this checkout, run `docker compose up -d --build`. Open the site at `http://localhost:3000`, or point your HTTPS reverse tunnel there. Visit `/admin` to set the admin password and generate one collaborator key per person.
 
-On the overview, choose **Connect repository**, paste its Git URL, and select the folder to track. For `sections/*.tex`, choose `sections` and depth `0`. For private papers, give the container read-only Git access, for example by mounting a read-only `.netrc` at `/home/app/.netrc`. Collaborators share access to the projects on this server.
+On the overview, choose **Connect repository**, paste its Git URL, and select the folder to track. For `sections/*.tex`, choose `sections` and depth `0`. For private papers, give the container read-only Git access. Collaborators share access to the projects on this server.
 
 ## Editor setup
 
