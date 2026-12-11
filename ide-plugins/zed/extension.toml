@@ -1,9 +1,13 @@
 id = "better-lock-lsp"
 name = "Better Lock"
 description = "Coordinate paper edits with repository file locks."
-version = "0.2.0"
+version = "0.3.0"
 schema_version = 1
 authors = ["Better Lock contributors"]
+repository = "https://github.com/ThatGuyIKnow/better-lock"
+
+[lib]
+kind = "Rust"
 
 [language_servers.better-lock]
 name = "Better Lock"

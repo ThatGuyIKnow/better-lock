@@ -1,0 +1,17 @@
+[workspace]
+name = "better-lock-editor-workbench"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+nodejs = "24.*"
+git = ">=2.40"
+curl = ">=8"
+
+[tasks]
+install-editors = "bash install-editors.sh"
+package-extension = "npm --prefix ../vscode ci && npm --prefix ../vscode run package"
+test-editors = { cmd = "node verify-editors.mjs", depends-on = ["install-editors", "package-extension"] }
+setup = { cmd = "bash launch.sh code --install-extension ../vscode/better-lock.vsix --force && bash launch.sh codium --install-extension ../vscode/better-lock.vsix --force", depends-on = ["install-editors", "package-extension"] }
+code = "bash launch.sh code"
+codium = "bash launch.sh codium"

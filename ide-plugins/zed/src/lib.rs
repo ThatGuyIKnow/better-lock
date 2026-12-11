@@ -15,7 +15,7 @@ impl zed::Extension for BetterLock {
         Ok(zed::Command {
             command: worktree
                 .which("better-lock-lsp")
-                .ok_or("Install better-lock-lsp with npm link in the Better Lock checkout")?,
+                .ok_or("Install the Better Lock Zed package and make its npm bin directory visible to Zed")?,
             args: vec![],
             env: worktree.shell_env(),
         })

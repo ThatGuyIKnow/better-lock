@@ -223,7 +223,7 @@ function renderKeys(keys) {
         el("br", ""),
         el(
           "small",
-          "New locks: " + key.locksDay + " in 24 hours \xB7 " + key.locksWeek + " in 7 days \xB7 Active Zed checkouts in 7 days: " + key.checkoutsWeek
+          "New locks: " + key.locksDay + " in 24 hours \xB7 " + key.locksWeek + " in 7 days \xB7 Active editor checkouts in 7 days: " + key.checkoutsWeek
         )
       );
       revoke.setAttribute("aria-label", "Revoke key for " + key.name);
@@ -384,7 +384,7 @@ function renderLibrary(saved2, locks) {
           content.append(branch, list);
         }
         const item = el("li", "");
-        const source = lock.manual && lock.automatic ? "Website + Zed" : lock.manual ? "Website" : "Zed";
+        const source = lock.manual && lock.automatic ? "Website + Editor" : lock.manual ? "Website" : "Editor";
         item.append(el("strong", lock.file ?? "Paper"), el("small", source));
         if (lock.heldSince != null) {
           const time = el("span", "");
@@ -474,7 +474,7 @@ function sectionCard(data, file, lock, paperWarning, update2) {
     el("strong", file.startsWith(data.folder + "/") ? file.slice(data.folder.length + 1) : file),
     el(
       "small",
-      lock ? (lock.displayName ?? lock.owner) + (lock.manual ? " \xB7 Website" : " \xB7 Zed") : data.paperLock ? "No section lock" : "Available"
+      lock ? (lock.displayName ?? lock.owner) + (lock.manual ? " \xB7 Website" : " \xB7 Editor") : data.paperLock ? "No section lock" : "Available"
     )
   );
   const note = el("small", paperWarning);

@@ -62,7 +62,7 @@ export function renderLibrary(saved, locks) {
         }
         const item = el("li", "");
         const source =
-          lock.manual && lock.automatic ? "Website + Zed" : lock.manual ? "Website" : "Zed";
+          lock.manual && lock.automatic ? "Website + Editor" : lock.manual ? "Website" : "Editor";
         item.append(el("strong", lock.file ?? "Paper"), el("small", source));
         if (lock.heldSince != null) {
           const time = el("span", "");

@@ -1,7 +1,7 @@
 data/
 node_modules/
-zed/target/
-zed/extension.wasm
+ide-plugins/zed/target/
+ide-plugins/zed/extension.wasm
 
 # Local design captures can contain real repository and collaborator details.
 /tests/
@@ -15,3 +15,11 @@ client.json
 *.sqlite-*
 *.pem
 *.key
+
+ide-plugins/workbench/.pixi/
+ide-plugins/workbench/editors/
+ide-plugins/vscode/dist/
+*.vsix
+
+ide-plugins/zed/*.tgz
+ide-plugins/workbench/profiles/

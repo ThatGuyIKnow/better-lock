@@ -1,0 +1,45 @@
+{
+  "name": "better-lock",
+  "displayName": "Better Lock",
+  "description": "Coordinate paper edits with branch-aware file locks.",
+  "publisher": "ThatGuyIKnow",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThatGuyIKnow/better-lock.git",
+    "directory": "ide-plugins/vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "main": "./extension.cjs",
+  "scripts": {
+    "build": "esbuild ../../lsp.js --bundle --platform=node --format=esm --outfile=dist/helper.mjs",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --skip-license --out better-lock.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.27.4"
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  }
+}
