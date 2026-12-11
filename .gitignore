@@ -1,0 +1,17 @@
+data/
+node_modules/
+zed/target/
+zed/extension.wasm
+
+# Local design captures can contain real repository and collaborator details.
+/tests/
+
+# Local deployment and collaborator credentials.
+.env
+.env.*
+.netrc
+client.json
+*.sqlite
+*.sqlite-*
+*.pem
+*.key

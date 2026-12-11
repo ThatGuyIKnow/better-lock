@@ -1,0 +1,14 @@
+*
+!package.json
+!db.js
+!server.js
+!repo.js
+!user.js
+!public/
+!public/**
+!scope.js
+
+!github.js
+!keys.js
+!server/
+!server/**

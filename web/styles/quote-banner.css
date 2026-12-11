@@ -1,0 +1,56 @@
+#keeper-panel {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 36px);
+  min-height: clamp(120px, 12vw, 152px);
+  margin-block: 12px;
+  padding: 15px clamp(8px, 2vw, 24px);
+  color: var(--banner-ink);
+  background: radial-gradient(var(--banner-dot) 1px, transparent 1.1px) 0 0 / 7px 7px, var(--banner-fill);
+  border: 2px solid currentColor;
+  box-shadow: 3px 3px currentColor;
+}
+body:has(#repository-library:not([hidden])) #keeper-panel { display: flex; }
+#keeper-panel img { width: clamp(76px, 11vw, 138px); height: auto; transform: rotate(-8deg); }
+#keeper-panel figure {
+  position: relative;
+  min-width: 0;
+  max-width: 38rem;
+  margin: 0;
+  padding: 14px 26px;
+  border: 2px solid currentColor;
+  border-radius: 48% 42% 34% 26% / 25% 35% 20% 20%;
+  background: var(--quote-fill);
+  box-shadow: 4px 4px currentColor;
+  text-align: center;
+}
+#keeper-panel figure::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 60%;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+#keeper-panel blockquote { margin: 0; font: 800 clamp(21px, 2.4vw, 33px)/1.16 system-ui; letter-spacing: -.055em; }
+#keeper-panel a { color: inherit; font: 12px system-ui; text-underline-offset: .2em; }
+@media (max-width: 600px) {
+  #keeper-panel { padding-bottom: 26px; }
+  #keeper-panel figure { padding: 10px 12px; }
+}
+
+#keeper-panel .quote-suggestion {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  font-size: .7rem;
+  text-decoration: none;
+}
+#keeper-panel .quote-suggestion:is(:hover, :focus-visible) { text-decoration: underline; }
+

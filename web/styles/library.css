@@ -1,0 +1,72 @@
+#saved { border-top: 1px solid var(--line); }
+#saved section {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) minmax(0, 22%);
+  grid-template-areas: "box name branch" ". locks locks";
+  align-items: center;
+  column-gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#saved a { color: var(--ink); text-underline-offset: .2em; }
+#saved section > a { grid-area: name; width: fit-content; font-weight: 650; font-size: 1.13rem; }
+#saved .repo-branch { grid-area: branch; color: var(--sub); font: .82rem/1.5 var(--mono); }
+#saved details, #saved section > small { grid-area: locks; min-height: 28px; }
+#saved section > small { display: flex; align-items: center; color: var(--sub); }
+#saved summary {
+  width: fit-content;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 28px;
+  font-weight: 500;
+  text-underline-offset: .2em;
+}
+#saved summary:is(:hover, :focus-visible) { text-decoration: underline; }
+#saved details > div { margin: .8rem 0 0; }
+#saved li { flex-wrap: wrap; gap: .4rem 1rem; }
+#saved .archive-box {
+  grid-area: box;
+  width: 48px;
+  height: 25px;
+  margin: 6px 3px 1px;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 3px;
+}
+#saved[data-locks-pending] .archive-box { --box: var(--loading-fill); border-style: dashed; }
+#saved[data-locks-pending]:empty::after { content: "Finding repositories…"; }
+#saved[data-locks-pending] section > small { font-style: italic; }
+#saved .archive-box::before { top: -6px; height: 5px; }
+#saved .archive-box::after { height: 5px; }
+#saved .archive-label { width: 16px; height: 7px; background: var(--folder-available); border: 1px solid var(--label-border); }
+#saved .packing-bands { inset-inline: 5px; }
+#saved .packing-bands::before, #saved .packing-bands::after { width: 4px; }
+#saved section:has(details:not([hidden])) .archive-box { --box: var(--folder-locked); }
+@media (max-width: 620px) {
+  #saved section {
+    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-areas: "box name" ". locks" ". branch";
+    gap: .15rem .65rem;
+  }
+}
+nav:empty::after {
+  content: "No saved repositories";
+  display: block;
+  padding: 14px;
+  color: var(--sub);
+}
+nav [aria-current="true"] {
+  border-left: 4px solid currentColor;
+}
+
+.library-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0 0 1.5rem;
+  padding-top: var(--heading-inset);
+}

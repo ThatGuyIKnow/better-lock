@@ -1,0 +1,122 @@
+.claim {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.claim::before {
+  content: "";
+  width: 9px;
+  height: 7px;
+  margin-top: 5px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.claim {
+  position: relative;
+}
+.claim::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 6px);
+  left: 15px;
+  width: 5px;
+  height: 6px;
+  border: 1.5px solid;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  transform: translateX(2px);
+}
+.held .claim::after {
+  transform: none;
+}
+
+.drawer li {
+  --paper: var(--folder-available);
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-height: 130px;
+  padding: 14px;
+  border: 0;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--folder-shadow);
+}
+#files .drawer li { margin-top: 20px; isolation: isolate; }
+/* The back tab, sheets and pocket face paint in that order. */
+#files .drawer li::before { z-index: -3; }
+#files .drawer li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--folder-border);
+  background: var(--paper);
+  pointer-events: none;
+}
+.section-sheets {
+  position: absolute;
+  inset: -36px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -2;
+}
+.section-sheets::before, .section-sheets::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  top: 36px;
+  width: 52%;
+  height: 98px;
+  border: 1px solid var(--sheet-border);
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(var(--sheet-line) 0 0) 10px 8px / 52% 2px no-repeat,
+    linear-gradient(var(--sheet-shadow) 0 0) 10px 14px / 34% 1px no-repeat, var(--sheet-fill);
+  transform-origin: 50% 86%;
+}
+.drawer li:is(:hover, :focus-within) .section-sheets::before {
+  transform: translate(-15px, -20px) rotate(-8deg);
+}
+.drawer li:is(:hover, :focus-within) .section-sheets::after {
+  transform: translate(15px, -20px) rotate(8deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-sheets::before, .section-sheets::after {
+    transition: transform 620ms cubic-bezier(.22,.74,.2,1);
+  }
+  .section-sheets::after { transition-delay: 65ms; }
+}
+.drawer li::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 35%;
+  box-sizing: border-box;
+  height: 10px;
+  border: 1px solid var(--folder-border);
+  border-bottom: 0;
+  border-radius: 5px 6px 0 0;
+  background: var(--paper);
+}
+.drawer li.held {
+  --paper: var(--folder-locked);
+}
+.drawer strong {
+  font-size: clamp(0.94rem, 1.1vw, 1.12rem);
+}
+.drawer small {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.claim {
+  align-self: flex-end;
+  margin-top: auto;
+  min-height: 38px;
+}
+.claim:hover {
+  background: var(--claim-hover);
+}

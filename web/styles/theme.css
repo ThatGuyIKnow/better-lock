@@ -1,0 +1,54 @@
+:root {
+  scrollbar-gutter: stable;
+  color-scheme: light;
+  --ground: #edf2f4;
+  --ink: #1f3651;
+  --sub: #485e70;
+  --line: #91a4af;
+  --band-border: #506777;
+  --folder-border: #718999;
+  --band-light: #738995;
+  --control-hover: #dce6eb;
+  --loading-fill: #d3dfe2;
+  --folder-available: #fffef4;
+  --label-border: #96a4a4;
+  --folder-locked: #f8d666;
+  --field-border: #8799a6;
+  --field-fill: #fffef6;
+  --primary-text: white;
+  --primary-hover: #324f69;
+  --backdrop: #29261e88;
+  --danger: #842f18;
+  --focus: #125f92;
+  --header-fill: #405d70;
+  --header-text: #fff9e6;
+  --header-border: #879da7;
+  --folder-shadow: #c0cdd3;
+  --sheet-border: #9faea8;
+  --sheet-rule: #acb6af;
+  --archive-shadow: #b0bec6;
+  --sheet-line: #b1bdb7;
+  --sheet-shadow: #cbd4ce;
+  --sheet-fill: #fffefa;
+  --claim-hover: #dde7ec;
+  --notice-fill: #fff5cb;
+  --notice-shadow: #536b7d;
+  --archive-sheet: #f8f6df;
+  --lid-shadow: #243c5324;
+  --band-dark: #526b78;
+  --banner-ink: #20384e;
+  --banner-dot: #94a9ae;
+  --banner-fill: #d8e4e6;
+  --quote-fill: #ffdf80;
+  --loading-folder: #e4eaeb;
+  --heading-inset: clamp(24px, 3vw, 40px);
+  --page-width: min(94%, 1350px);
+  --serif: Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  font:
+    16px "Work Sans",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+}

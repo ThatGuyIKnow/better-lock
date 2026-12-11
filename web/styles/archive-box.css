@@ -1,0 +1,82 @@
+/* A document box with folder tabs behind the lid. */
+#paper-lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: min(100%, 14rem);
+  height: 66px;
+  padding: 18px 8px 7px;
+}
+.archive-box {
+  --box: var(--folder-available);
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--folder-border);
+  border-radius: 2px 2px 5px 5px;
+  color: var(--ink);
+  background: var(--box);
+  box-shadow: 0 3px 0 var(--archive-shadow);
+}
+.archive-box::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -9px 5px auto;
+  height: 8px;
+  border: 1px solid var(--folder-border);
+  border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(to bottom, var(--archive-sheet) 0 2px, var(--sheet-rule) 2px 3px);
+}
+.archive-box::after {
+  content: "";
+  position: absolute;
+  inset: -1px -3px auto;
+  height: 11px;
+  border: 1px solid var(--folder-border);
+  border-radius: 2px;
+  background: var(--box);
+  box-shadow: 0 2px 0 var(--lid-shadow);
+}
+#paper-lock-label {
+  padding: 2px 9px;
+  background: var(--folder-available);
+  border: 1px solid var(--label-border);
+  font: bold 1.03rem var(--serif);
+}
+#paper-lock { background: var(--box); }
+#paper-lock.locked { --box: var(--folder-locked); opacity: 1; }
+#paper-lock:enabled:is(:hover, :focus-visible) #paper-lock-label { background: var(--ink); color: var(--folder-available); border-color: var(--ink); }
+#paper-lock.locked::before { visibility: hidden; }
+#paper-lock:enabled:hover { border-color: var(--ink); }
+#paper-lock svg { display: none; flex: none; }
+#paper-lock.locked svg { display: block; }
+.packing-bands {
+  position: absolute;
+  inset: -1px 9px -2px;
+  z-index: 1;
+  pointer-events: none;
+}
+.packing-bands::before, .packing-bands::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 11px;
+  box-sizing: border-box;
+  border-inline: 1px solid var(--band-border);
+  background: repeating-linear-gradient(45deg, var(--band-dark) 0 3px, var(--band-light) 3px 5px);
+  transform: scaleY(.13);
+  transform-origin: top;
+}
+.packing-bands::before { left: 0; }
+.packing-bands::after { right: 0; }
+#paper-lock:is(:hover, :focus-visible, .locked) .packing-bands::before,
+#paper-lock:is(:hover, :focus-visible, .locked) .packing-bands::after { transform: scaleY(1); }
+#paper-lock:is(:hover, :focus-visible)::before { transform: translateY(7px); }
+@media (prefers-reduced-motion: no-preference) {
+  #paper-lock::before, .packing-bands::before, .packing-bands::after {
+    transition: transform 620ms cubic-bezier(.3, 0, .15, 1);
+  }
+  #paper-lock:is(:hover, :focus-visible, .locked) .packing-bands::after { transition-delay: 120ms; }
+}

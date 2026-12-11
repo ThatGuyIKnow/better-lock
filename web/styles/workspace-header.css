@@ -1,0 +1,105 @@
+.file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.warning-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.warning-settings label {
+  margin: 0;
+}
+.warning-settings input,
+.warning-settings select {
+  min-height: 42px;
+}
+.age-notice {
+  position: fixed;
+  z-index: 5;
+  bottom: 1rem;
+  right: 1rem;
+  width: min(440px, calc(100% - 2rem));
+  max-height: 40vh;
+  overflow: auto;
+  background: var(--notice-fill);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--notice-shadow);
+  padding: 16px;
+}
+.age-notice p {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+#workspace .cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(15rem, 40%);
+  align-items: start;
+  gap: 12px 24px;
+}
+.cover-type { min-width: 0; }
+.cover-type:only-child, .cover-type:has(+ [hidden]) { grid-column: 1 / -1; }
+.paper-control {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  max-width: 100%;
+}
+#paper-owner {
+  display: block;
+  width: 100%;
+  height: 2lh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: .85rem;
+  text-align: end;
+}
+.board-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (min-width: 621px) {
+  .board-tools .bar { flex: 1; justify-content: space-between; }
+}
+@media (max-width: 620px) {
+  #workspace .cover { grid-template-columns: minmax(0, 1fr); }
+
+  .bar { justify-content: space-between; }
+  #scope { margin: 0; }
+  .board-tools .bar { display: grid; justify-items: start; justify-content: start; }
+}
+
+.paper-warning {
+  display: block;
+  height: 2lh;
+  overflow: auto;
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+.repo-heading { display: flex; align-items: center; gap: .5rem; }
+.repo-heading h1 { min-width: 0; overflow-wrap: anywhere; }
+.repo-link {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px;
+  font-size: 1.65rem; text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: .25em;
+}
+
+#workspace .cover { padding-block: var(--heading-inset) 20px; }
+#workspace #context { margin: .4rem 0 0; }
+@media (min-width: 621px) {
+  .paper-control { padding-top: .6rem; }
+}
+@media (max-width: 620px) {
+  .paper-control { justify-items: start; }
+  #paper-owner { text-align: start; }
+}

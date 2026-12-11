@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Better Lock</title>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      type="module"
+      src="app.js"
+      data-password-module="password-crypto.js"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-row">
+        <a class="brand" href="./" aria-label="Better Lock repositories"><img src="box-keeper.png" alt="" width="160" height="140"><span>Better Lock</span></a>
+      </div>
+    </header>
+    <aside id="keeper-panel" aria-label="Box keeper’s quote of the day" data-zone="{{siteTimeZone}}">
+      <img src="box-keeper.png" alt="Box keeper" width="160" height="140">
+      <figure>
+        <blockquote id="daily-quote"></blockquote>
+        <figcaption><a id="quote-source" target="_blank" rel="noopener"></a></figcaption>
+      </figure>
+      <a class="quote-suggestion" href="./suggest-quotes">Suggest quotes</a>
+    </aside>
+    <main id="repository-library" hidden>
+      <div class="library-heading">
+        <h1>Repositories</h1>
+        <button id="add">＋ Connect repository</button>
+      </div>
+      <p role="status" id="locks-status"></p>
+      <nav id="saved" aria-label="Saved repositories"></nav>
+    </main>
+    <main id="workspace" hidden>
+      <section>
+        <div class="sheet">
+          <div class="cover">
+            <div class="cover-type">
+              <div class="repo-heading">
+                <a class="repo-link" id="menu-link" hidden href="./" aria-label="Back to repositories" title="Back to repositories">←</a>
+                <h1 id="title">Connect a repository</h1>
+              </div>
+              <p class="label" id="context">Repository workspace</p>
+            </div>
+            <div class="paper-control" id="paper-control" hidden>
+              <button type="button" id="paper-lock" class="archive-box">
+                <span class="packing-bands" aria-hidden="true"></span>
+                <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+                  <path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <rect x="2" y="6" width="12" height="9" rx="2" fill="currentColor"/>
+                </svg>
+                <span id="paper-lock-label">Lock paper</span>
+              </button>
+              <span id="paper-owner" role="status"></span>
+            </div>
+          </div>
+          <form id="connect" method="post">
+            <label
+              >Repository URL<input
+                name="repo"
+                required
+                placeholder="git@github.com:team/paper.git"
+                autocapitalize="none"
+                spellcheck="false" /></label
+            ><button class="primary">Open repository</button>
+          </form>
+          <form id="settings" hidden>
+            <label
+              >Project nickname<input
+                name="nickname"
+                maxlength="100"
+                placeholder="Use repository name"
+            /></label>
+            <label
+              >Starting branch for new visitors<input
+                name="startBranch"
+                list="remote-branches"
+                placeholder="Use Git default branch"
+            /></label>
+            <datalist id="remote-branches"></datalist>
+            <label
+              >Folder<input name="folder" value="sections" required
+            /></label>
+            <label
+              >Depth (0 for direct files)<input
+                name="depth"
+                type="number"
+                min="0"
+                step="1"
+                value="0"
+                required
+            /></label>
+            <label
+              >Zed release cooldown (minutes)<input
+                name="cooldown"
+                type="number"
+                min="0"
+                step="1"
+                value="5"
+                required
+            /></label>
+            <fieldset class="warning-settings">
+              <legend>Warn when a lock has been held for</legend>
+              <label
+                >Duration (0 turns warnings off)<input
+                  name="warningAfter"
+                  type="number"
+                  step="1"
+                  min="0"
+                  value="0"
+                  required
+              /></label>
+              <label
+                >Unit<select name="warningUnit">
+                  <option value="minutes">Minutes</option>
+                  <option value="hours">Hours</option>
+                  <option value="days">Days</option>
+                </select></label
+              >
+            </fieldset>
+            <button class="primary">Save settings</button>
+          </form>
+          <div id="board" hidden>
+            <aside class="age-notice" id="age-notice" hidden>
+              <div role="alert" id="age-messages"></div>
+              <button id="dismiss-age" type="button">Dismiss</button>
+            </aside>
+            <div class="board-tools">
+              <label>Branch<select id="branch"></select></label>
+              <div class="bar">
+                <h2 id="scope"></h2>
+                <div class="board-actions">
+                  <button id="edit">Project settings</button>
+                  <button id="refresh">Refresh</button>
+                </div>
+              </div>
+            </div>
+            <div id="files">
+              <section class="drawer">
+                <h2 id="held-total"></h2>
+                <ul id="checked" aria-labelledby="held-total"></ul>
+              </section>
+              <section class="drawer">
+                <h2 id="available-total"></h2>
+                <ul id="available" aria-labelledby="available-total"></ul>
+              </section>
+            </div>
+          </div>
+          <p role="status" id="status"></p>
+        </div>
+      </section>
+    </main>
+    <main id="key-management" hidden>
+      <section class="sheet" aria-labelledby="manager-title">
+        <div class="cover">
+          <div class="cover-type"><h1 id="manager-title">Manage keys</h1></div>
+        </div>
+        <form id="keyform" method="post">
+          <label
+            >Admin password<input
+              name="password"
+              type="password"
+              minlength="10"
+              maxlength="256"
+              required
+              autocomplete="current-password"
+          /></label>
+          <label id="confirm-label" hidden
+            >Confirm admin password<input
+              name="confirm"
+              type="password"
+              autocomplete="new-password"
+          /></label>
+          <button class="primary" id="unlock-manager" disabled>
+            View keys
+          </button>
+        </form>
+        <fieldset id="key-tools" hidden>
+          <legend class="label">Active keys</legend>
+          <p id="no-keys">No active keys.</p>
+          <ul id="key-list"></ul>
+          <h2>Site clock</h2>
+          <form id="clock-form">
+            <label>Time zone for all collaborators
+              <input id="site-zone" list="time-zones" required maxlength="128" spellcheck="false" />
+            </label>
+            <datalist id="time-zones"></datalist>
+            <button type="submit">Save time zone</button>
+          </form>
+          <h2>Create a key</h2>
+          <form id="issue-form" method="post">
+            <label
+              >Collaborator name (optional)<input
+                name="name"
+                maxlength="80"
+                autocomplete="off"
+            /></label>
+            <label
+              >GitHub profile URL (optional)<input
+                name="profile"
+                type="url"
+                placeholder="https://github.com/octocat"
+                autocomplete="off"
+            /></label>
+            <button class="primary">Generate new key</button>
+          </form>
+          <div id="result-label" hidden>
+            <label
+              >Private sign-in link<input id="invite-link" readonly
+            /></label>
+            <label>Key for Zed<input id="issued" readonly /></label>
+          </div>
+        </fieldset>
+        <p role="status" id="key-status"></p>
+      </section>
+    </main>
+    <dialog id="dialog" aria-labelledby="collaborator-title">
+      <form method="post" id="credentials">
+        <h2 id="collaborator-title">Collaborator key</h2>
+        <label
+          >Access key<input name="token" type="password" required autofocus autocomplete="off"
+        /></label>
+
+        <p role="status" id="account-error"></p>
+        <div class="actions">
+          <button class="primary">Save key</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

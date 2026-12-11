@@ -1,0 +1,48 @@
+.board-tools {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 0 18px;
+  border-bottom: 3px double var(--line);
+}
+.board-tools label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  min-width: 0;
+}
+
+.bar {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#scope {
+  margin: 0 12px 0 0;
+}
+
+#files {
+  display: grid;
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+  gap: clamp(18px, 2.4vw, 34px);
+  padding-top: 22px;
+}
+.drawer {
+  min-width: 0;
+}
+.drawer h2 {
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  color: var(--sub);
+}
+.drawer ul {
+  display: grid;
+  gap: 22px 14px;
+  align-content: start;
+}
+#available {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(210px, calc((100% - 28px) / 3))), 1fr)
+  );
+}

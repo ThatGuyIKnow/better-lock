@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.header-row,
+#keeper-panel,
+main {
+  width: var(--page-width);
+  margin-inline: auto;
+}
+.header-row,
+.switcher,
+.board-tools,
+.bar,
+.actions,
+li {
+  display: flex;
+  align-items: center;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("bricolage-wordmark.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.header-row {
+  min-height: clamp(64px, 7vw, 88px);
+  justify-content: flex-start;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  color: inherit;
+  text-decoration: none;
+  font: 700 clamp(28px, 3.2vw, 42px)/1 "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -.055em;
+}
+.brand img { width: clamp(46px, 5.2vw, 66px); height: auto; }
+.brand span { transform: rotate(-2deg); }
+button,
+summary,
+select {
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+button,
+summary {
+  min-height: 38px;
+  padding: 8px 13px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+button:hover,
+summary:hover {
+  background: var(--control-hover);
+  border-color: var(--ink);
+}
+header button {
+  border-color: transparent;
+  font-weight: 600;
+}
+header button:last-child {
+  border-color: var(--ink);
+}
+.switcher,
+#key-management aside {
+  padding: 12px 0;
+  min-height: 60px;
+}
+.switcher {
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+main {
+  margin-bottom: 5rem;
+}
+.cover {
+  padding: 20px 0 12px;
+}
+.label,
+#scope,
+.drawer h2,
+legend {
+  font: 650 0.77rem/1.5 var(--mono);
+  letter-spacing: 0.045em;
+}
+.label {
+  margin: 0 0 12px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+h1 {
+  margin: 0;
+  font:
+    bold clamp(32px, 4vw, 58px) / 1.04 var(--serif);
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+select {
+  min-width: 0;
+  max-width: min(65vw, 400px);
+  padding: 9px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+li {
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 15px clamp(10px, 2vw, 28px);
+  min-height: 65px;
+}
+
+li div {
+  min-width: 0;
+}
+li strong {
+  display: block;
+  font: 600 clamp(0.94rem, 1.35vw, 1.18rem) / 1.4 var(--mono);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+li small {
+  font-size: 0.82rem;
+  color: var(--sub);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+form {
+  max-width: 560px;
+}
+.sheet > form,
+#key-tools {
+  margin-top: 28px;
+}
+label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  margin-bottom: 18px;
+}
+input {
+  font: 1rem/1.35 var(--mono);
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  color: var(--ink);
+  border: 1px solid var(--field-border);
+  border-radius: 2px;
+  background: var(--field-fill);
+}
+.primary {
+  background: var(--ink);
+  color: var(--primary-text);
+  border-color: var(--ink);
+  padding: 12px 19px;
+}
+.primary:hover {
+  background: var(--primary-hover);
+  color: var(--primary-text);
+}
+.actions {
+  justify-content: flex-end;
+  gap: 7px;
+}
+h2 {
+  font:
+    bold 1.55rem var(--serif);
+}
+dialog {
+  width: min(420px, 94vw);
+  color: var(--ink);
+  background: var(--ground);
+  padding: 26px;
+  border: 2px solid;
+}
+dialog::backdrop {
+  background: var(--backdrop);
+}
+#key-tools {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+legend {
+  padding: 0;
+  text-transform: uppercase;
+}
+#key-list button {
+  color: var(--danger);
+}
+#result-label {
+  margin-top: 20px;
+  max-width: 560px;
+}
+[role="status"] {
+  color: var(--sub);
+}
+[role="status"]:empty {
+  display: none;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+
+header {
+  background: var(--header-fill);
+  color: var(--header-text);
+  border-bottom: 1px solid var(--header-border);
+}

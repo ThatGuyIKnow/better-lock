@@ -1,0 +1,66 @@
+@media (max-width: 850px) {
+  #files {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .drawer ul,
+  #available {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .header-row, #keeper-panel, main {
+    width: calc(100% - 28px);
+  }
+  .header-row {
+    padding: 9px 0;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  header button,
+  .switcher button,
+  summary {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  .brand {
+    white-space: nowrap;
+  }
+  .switcher {
+    gap: 4px;
+  }
+  .cover {
+    padding: 10px 0;
+  }
+  .board-tools label,
+  .bar {
+    width: 100%;
+  }
+  select {
+    flex: 1;
+    max-width: 100%;
+  }
+  .bar {
+    gap: 5px;
+  }
+  #scope {
+    margin-right: auto;
+    overflow-wrap: anywhere;
+  }
+  .bar button {
+    padding: 7px;
+    font-size: 0.8rem;
+  }
+  .drawer ul,
+  #available {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drawer li {
+    min-height: 0;
+    padding: 13px 15px;
+    gap: 6px;
+  }
+  .claim {
+    min-height: 44px;
+  }
+}

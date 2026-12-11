@@ -1,0 +1,28 @@
+/* Mask the controls in their real grid cells so loading uses the finished layout. */
+#workspace [inert] :is(button, input, select, #scope),
+#board[inert] .drawer li :is(strong, small):not(.paper-warning) {
+  color: transparent;
+  background-color: var(--loading-fill);
+  border-color: transparent;
+  border-radius: 2px;
+  box-shadow: none;
+}
+#board[inert] .paper-warning { visibility: hidden; }
+#board[inert] .claim::before, #board[inert] .claim::after { visibility: hidden; }
+#board[inert] .drawer li { --paper: var(--loading-folder); }
+#board[inert] .drawer li::after, #board[inert] .drawer li::before { border-style: dashed; }
+#workspace:has(#board[inert]) #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#paper-control[inert] #paper-lock { background: var(--loading-folder); }
+#paper-control[inert] :is(.packing-bands, svg) { visibility: hidden; }
+#paper-control[inert] #paper-lock-label { color: transparent; background: var(--loading-fill); }
+#branch { width: min(13rem, 55vw); }
+#files button[aria-busy=true], #paper-lock:has([aria-busy=true]) { cursor: progress; }
+@media (prefers-reduced-motion: no-preference) {
+  #saved .archive-box, #saved .archive-box::after { transition: background-color .24s; }
+  #saved:not([data-locks-pending]) :is(summary, section > small) { animation: settle-label .2s ease-out; }
+  @keyframes settle-label { from { opacity: .5; transform: translateY(2px); } }
+  #saved[data-locks-pending] .archive-box::before { animation: check-tabs .85s ease-in-out infinite alternate; }
+  #saved[data-locks-pending] small, #board[inert] .drawer strong { animation: read-label .85s ease-in-out infinite alternate; }
+  @keyframes check-tabs { to { transform: translateY(-3px); } }
+  @keyframes read-label { to { opacity: .48; } }
+}
