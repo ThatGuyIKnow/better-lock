@@ -9,7 +9,7 @@ export function sectionCard(data, file, lock, paperWarning, update) {
     el(
       "small",
       lock
-        ? (lock.displayName ?? lock.owner) + (lock.manual ? " · Website" : " · Editor")
+        ? (lock.displayName ?? lock.owner) + (lock.manual ? " · Website" : " · Plugin")
         : data.paperLock
           ? "No section lock"
           : "Available",

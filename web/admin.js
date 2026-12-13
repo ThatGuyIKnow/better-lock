@@ -68,7 +68,7 @@ function renderKeys(keys) {
             key.locksDay +
             " in 24 hours · " +
             key.locksWeek +
-            " in 7 days · Active editor checkouts in 7 days: " +
+            " in 7 days · Active plugin checkouts in 7 days: " +
             key.checkoutsWeek,
         ),
       );
