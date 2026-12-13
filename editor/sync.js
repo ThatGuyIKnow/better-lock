@@ -13,7 +13,7 @@ async function setting(root, name, fallback) {
     throw e;
   }
 }
-export async function synchronize(root) {
+export async function synchronize(root, approval) {
   let top;
   try {
     top = await realpath((await git(root, "rev-parse", "--show-toplevel")).trim());
@@ -72,12 +72,14 @@ export async function synchronize(root) {
   const { branch, changes } = await branchChanges(top, remote, scope);
   if (!branch) return { top, data: { locks: {} }, dirty: [] };
   const scoped = changes.filter((c) => c.files.length);
-  const data = await post("sync", {
+  const data = await post("editor-sync", {
     repo,
     branch,
     scope,
     changes: scoped,
+    approval: approval?.server === location.href && approval.repo === repo && approval.branch === branch
+      ? { user: approval.user, branch, files: [approval.file] } : undefined,
     checkout,
   });
-  return { top, data, dirty: data.tracking === false ? [] : scoped };
+  return { top, server: location.href, data, dirty: data.tracking === false ? [] : scoped };
 }

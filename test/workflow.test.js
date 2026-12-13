@@ -382,23 +382,9 @@ test("repository inventory, concurrent owners, local edits, commit, push and ind
   await once(child, "exit");
   // The LSP has exited, but its parent (the editor in production) is still alive.
   const editorUser = owner === "Mo" ? "Ada" : "Mo";
-  async function waitForClaim() {
-    const deadline = Date.now() + 15000;
-    while (Date.now() < deadline) {
-      const lock = (await api(editorUser, "view"))[1].locks[file];
-      if (lock?.automatic && lock.owner === editorUser) return;
-      await new Promise((resolve) => setTimeout(resolve, 200));
-    }
-    assert.fail("Observer did not claim the saved edit");
-  }
   writeFileSync(path.join(checkout, file), "edit with LSP stopped");
-  await waitForClaim();
-  await api(editorUser, "unlock");
-  await new Promise((resolve) => setTimeout(resolve, 5000));
+  await new Promise(resolve => setTimeout(resolve, 5500));
   assert.equal((await api(editorUser, "view"))[1].locks[file], undefined);
-  writeFileSync(path.join(checkout, file), "another edit after website unlock");
-  await waitForClaim();
-  await api(editorUser, "unlock");
   git("restore", file);
   git("remote", "set-url", "origin", bare);
   assert.deepEqual(
@@ -408,16 +394,20 @@ test("repository inventory, concurrent owners, local edits, commit, push and ind
   const fresh = "sections/new.tex";
   writeFileSync(path.join(checkout, file), "v2");
   writeFileSync(path.join(checkout, fresh), "new");
-  const sync = async () =>
+  const sync = async (files = []) =>
     api("Mo", "sync", {
       scope,
+      approval: { user: "Mo", branch: "main", files },
       checkout: "0".repeat(64),
       changes: (await branchChanges(checkout, "origin", scope)).changes,
     });
   assert.deepEqual((await sync())[1].locks, {}); // The checkout already had these edits when added.
   writeFileSync(path.join(checkout, file), "changed again");
   writeFileSync(path.join(checkout, fresh), "new revision");
-  const first = (await sync())[1].locks[fresh];
+  const offered = (await sync())[1];
+  assert.deepEqual(offered.locks, {});
+  assert.ok(offered.candidates.includes(fresh));
+  const first = (await sync([fresh, file]))[1].locks[fresh];
   assert.ok(first.heldSince > 0);
   assert.ok(!Object.hasOwn(first, "keyCreatedAt"));
   assert.equal((await sync())[1].locks[fresh].heldSince, first.heldSince);
@@ -425,7 +415,8 @@ test("repository inventory, concurrent owners, local edits, commit, push and ind
   await api("Mo", "unlock", { file: fresh });
   assert.equal((await sync())[1].locks[fresh], undefined);
   writeFileSync(path.join(checkout, fresh), "edited after website unlock");
-  assert.ok((await sync())[1].locks[fresh].automatic);
+  assert.equal((await sync())[1].locks[fresh], undefined);
+  assert.ok((await sync([fresh]))[1].locks[fresh].automatic);
   await api("Mo", "lock");
   git("add", ".");
   assert.equal((await sync())[1].locks[file].automatic, true);

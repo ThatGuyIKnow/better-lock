@@ -21,7 +21,7 @@ export function applyLocks({ operation, repo, user, body, scope, inventory }) {
       .get(repo, branch, file, user);
     insertClaim.run(repo, branch, file, user, source, previous ? previous.heldSince : Date.now());
   }
-  let tracking = false;
+  let syncResult;
   const files = new Set(inv.files);
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -41,7 +41,7 @@ export function applyLocks({ operation, repo, user, body, scope, inventory }) {
       files.add(file);
     const owners = new Map(existing.map((r) => [r.file, r.owner]));
     if (operation === "/api/sync") {
-      tracking = syncCheckout({ repo, user, branch, body, scope, remoteFiles, rows, claim });
+      syncResult = syncCheckout({ repo, user, branch, body, scope, remoteFiles, rows, claim });
     } else if (operation === "/api/lock-paper" || operation === "/api/unlock-paper") {
       const current = db
         .prepare("SELECT owner FROM paper_locks WHERE repo=? AND branch=?")
@@ -156,7 +156,7 @@ export function applyLocks({ operation, repo, user, body, scope, inventory }) {
         files: [...new Set([...inv.files, ...Object.keys(locks)])].sort(),
         locks,
         paperLock,
-        ...(operation === "/api/sync" ? { tracking } : {}),
+        ...syncResult,
       },
     };
   } catch (e) {

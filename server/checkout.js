@@ -4,6 +4,9 @@ import { validBranch } from "./settings.js";
 
 export function syncCheckout({ repo, user, branch, body, scope, remoteFiles, rows, claim }) {
   let tracking = false;
+  const candidates = [];
+  const approved = new Set(body.approval?.user === user && body.approval.branch === branch
+    && Array.isArray(body.approval.files) ? body.approval.files : []);
   if (
     !/^[a-f0-9]{64}$/.test(body.checkout) ||
     !Array.isArray(body.changes) ||
@@ -37,7 +40,9 @@ export function syncCheckout({ repo, user, branch, body, scope, remoteFiles, row
   );
   const retained = new Set();
   for (const change of body.changes) {
-    const ownersOnBranch = new Map(rows(change.branch).map((r) => [r.file, r.owner]));
+    const locks = rows(change.branch);
+    const alreadyHeld = new Set(locks.filter(r => r.source === body.checkout && r.owner === user).map(r => r.file));
+    const ownersOnBranch = new Map(locks.map((r) => [r.file, r.owner]));
     for (const f of fileScope(change.files, scope)) {
       if (f.includes("\0") || f.split("/").some((part) => !part || part === "." || part === ".."))
         throw Error("Invalid file path.");
@@ -53,8 +58,16 @@ export function syncCheckout({ repo, user, branch, body, scope, remoteFiles, row
       if (!old || old.signature !== signature || !!old.eligible !== !!eligible)
         observe.run(...args, change.branch, f, signature, eligible ? 1 : 0);
       if (!eligible) continue;
-      tracking = true;
+
       if (!ownersOnBranch.has(f) || ownersOnBranch.get(f) === user) {
+        if (!alreadyHeld.has(f)) {
+          if (change.branch !== branch || ownersOnBranch.has(f)) continue;
+          if (!approved.has(f)) {
+            candidates.push(f);
+            continue;
+          }
+        }
+        tracking = true;
         claim(change.branch, f, body.checkout);
         if (remoteFiles && change.branch === branch) {
           const before = remoteFiles.get(f) ?? hash("deleted");
@@ -90,5 +103,5 @@ export function syncCheckout({ repo, user, branch, body, scope, remoteFiles, row
         "UPDATE locks SET releaseAt=? WHERE repo=? AND branch=? AND file=? AND owner=? AND source=? AND releaseAt IS NULL",
       ).run(Date.now() + scope.cooldown * 60000, repo, row.branch, row.file, user, body.checkout);
   db.prepare("DELETE FROM locks WHERE releaseAt<=?").run(Date.now());
-  return tracking;
+  return { tracking, candidates };
 }

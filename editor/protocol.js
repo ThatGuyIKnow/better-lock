@@ -24,6 +24,23 @@ export function run(startObserver) {
   }
   const notify = (method, params) => send({ method, params });
   let nextPrompt = 1;
+  const prompts = new Map();
+  function offerLocks(state) {
+    const { server, data } = state ?? {};
+    const candidates = new Set(data?.candidates);
+    for (const [id, prompt] of prompts) {
+      if (prompt.server !== server || prompt.repo !== data?.repo || prompt.user !== data?.user ||
+          prompt.branch !== data?.branch || !candidates.delete(prompt.file)) prompts.delete(id);
+    }
+    for (const file of candidates) {
+      const id = nextPrompt++;
+      prompts.set(id, { server, repo: data.repo, branch: data.branch, user: data.user, file });
+      send({ id, method: "window/showMessageRequest", params: {
+        type: 3, message: "Lock " + file + " on " + data.branch + "?",
+        actions: [{ title: "Lock file" }, { title: "Keep editing without a lock" }],
+      }});
+    }
+  }
   function recordEnd(uri, text) {
     if (!supportsBreadcrumbs || typeof text !== "string") return;
     const lines = text.split(/\r\n|\n|\r/);
@@ -76,7 +93,9 @@ export function run(startObserver) {
     if (!root || syncing || ended) return;
     syncing = true;
     try {
-      const state = await synchronize(root);
+      const decision = [...prompts.values()].find(prompt => prompt.accepted);
+      const state = await synchronize(root, decision);
+      offerLocks(state);
       if (!state) {
         for (const uri of breadcrumbOwners.keys()) setBreadcrumb(uri, undefined);
         return;
@@ -165,8 +184,16 @@ export function run(startObserver) {
       syncing = false;
     }
   }
-  function handle({ method, id, params }) {
-    if (!method) return; // Acknowledgement of a warning prompt.
+  function handle({ method, id, params, result }) {
+    if (!method) {
+      const prompt = prompts.get(id);
+      if (prompt && !prompt.answered) {
+        prompt.answered = true;
+        prompt.accepted = result?.title === "Lock file";
+        if (prompt.accepted) poll();
+      }
+      return;
+    }
     if (method === "initialize") {
       const uri = params.workspaceFolders?.[0]?.uri || params.rootUri;
       root = uri ? fileURLToPath(uri) : process.cwd();

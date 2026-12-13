@@ -41,6 +41,7 @@ export function createServer(list = inventory, label = profileLabel) {
           "/api/lock-paper",
           "/api/unlock-paper",
           "/api/sync",
+          "/api/editor-sync",
         ].includes(req.url)
       )
         return reply(404, { error: "Unknown operation." });
@@ -110,15 +111,16 @@ export function createServer(list = inventory, label = profileLabel) {
       const inventory = await list(repo, b.branch ?? getScope(repo).startBranch ?? undefined);
       if (!lookupUser()) return denied();
       const scope = getScope(repo);
+      const operation = req.url === "/api/editor-sync" ? "/api/sync" : req.url;
       if (
-        req.url === "/api/sync" &&
+        operation === "/api/sync" &&
         (b.scope?.folder !== scope.folder || b.scope?.depth !== scope.depth)
       )
         return reply(409, {
           error: "Repository settings changed. Sync again.",
         });
       const { status, data } = applyLocks({
-        operation: req.url,
+        operation,
         body: b,
         repo,
         user,

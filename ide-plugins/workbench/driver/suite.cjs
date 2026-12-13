@@ -67,11 +67,20 @@ exports.run = async () => {
   const file = "sections/edit.tex";
   const lock = async () => (await api("view")).locks[file];
   await edit("First edit\n");
+  await checkNotifications(root, until, "Keep editing without a lock");
+  await new Promise(resolve => setTimeout(resolve, 4500));
+  assert.equal(await lock(), undefined);
+  git("restore", file);
+  await until("clean file reloaded", () => doc.getText() === "Original\n");
+  await new Promise(resolve => setTimeout(resolve, 4500));
+  await edit("Accepted edit\n");
+  await checkNotifications(root, until, "Lock file");
   await until("automatic lock", async () => (await lock())?.automatic);
   assert.equal((await api("view", "topic")).locks[file], undefined);
   await api("unlock", "main", { file });
   assert.equal(await lock(), undefined);
   await edit("Second edit\n");
+  await checkNotifications(root, until, "Lock file");
   await until("relock after manual release", async () => (await lock())?.automatic);
   git("add", file);
   git("-c", "commit.gpgsign=false", "commit", "-m", "Outside editor");
@@ -84,6 +93,7 @@ exports.run = async () => {
   git("switch", "topic");
   await until("branch checkout loaded", () => doc.getText() === "Original\n");
   await edit("Branch edit\n");
+  await checkNotifications(root, until, "Lock file");
   await until(
     "automatic lock on the new branch",
     async () => (await api("view", "topic")).locks[file]?.automatic,

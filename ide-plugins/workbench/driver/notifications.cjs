@@ -4,7 +4,7 @@ const path = require("node:path");
 const vscode = require("vscode");
 
 // Read the actual notification center and Explorer in the isolated test window.
-exports.checkNotifications = async (root, until) => {
+exports.checkNotifications = async (root, until, action) => {
   const portFile = path.resolve(root, "../profile/DevToolsActivePort");
   const port = (await fs.readFile(portFile, "utf8")).split("\n")[0];
   const pages = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
@@ -32,6 +32,14 @@ exports.checkNotifications = async (root, until) => {
       });
     }
     await vscode.commands.executeCommand("notifications.showList");
+    if (action) {
+      await until("lock confirmation: " + action, () => inspect(
+        "(() => {const button = [...document.querySelectorAll('.notification-list-item .monaco-button')].find(el => el.textContent.trim() === " +
+        JSON.stringify(action) + "); if (button) button.click(); return !!button;})()"
+      ));
+      await vscode.commands.executeCommand("notifications.hideList");
+      return;
+    }
     await until("visible overdue and conflict notifications", async () => {
       const text = await inspect("document.body.innerText");
       return (
